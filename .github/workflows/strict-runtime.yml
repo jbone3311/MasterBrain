@@ -12,7 +12,7 @@ concurrency:
 jobs:
   supported:
     if: ${{ github.event_name != 'pull_request' || !github.event.pull_request.draft }}
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     strategy:
       fail-fast: false
@@ -41,7 +41,7 @@ jobs:
       - run: uv run pytest -q tests/test_strict_runtime.py tests/test_rule_control.py tests/test_review_fixes.py
   unsupported:
     if: ${{ github.event_name != 'pull_request' || !github.event.pull_request.draft }}
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     strategy:
       fail-fast: false
@@ -70,7 +70,7 @@ jobs:
   strict-runtime-gate:
     if: ${{ always() }}
     needs: [supported, unsupported]
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 2
     steps:
       - name: Require both runtime matrices to succeed

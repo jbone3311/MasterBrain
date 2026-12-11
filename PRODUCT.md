@@ -85,6 +85,15 @@ and stale cursors; demonstrate isolation and least privilege; restore from backu
 and show FileOS output parity with the pinned FOS-Master baseline. Detailed gates are
 in [release acceptance](docs/RELEASE_ACCEPTANCE.md).
 
+## Session commands
+
+MasterBrain defines no Product-only `Q:` command. In a Factory-bound development
+session every `Q:` command is the bound Factory's, read in place through the bind and
+never copied into this repo: `Q: Start` (`CMD_START.md`), `Q: End` (`CMD_END.md`),
+`Q: Next` (`CMD_NEXT.md`) and `Q: Factory` (`CMD_FACTORY.md`). The `masterbrain`
+command-line interface is a product feature, documented in the README and `docs/`; it
+is not a session command.
+
 ## On-Demand Loading Rules
 
 For Factory-bound development sessions only; the deployed application reads none of

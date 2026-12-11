@@ -64,6 +64,26 @@
       "completed": "2026-10-25",
       "owner_rulings": "2026-10-25: branch protection restored (gate, logical-restore, strict-runtime-gate pinned to GitHub Actions, strict, admins enforced); no other session, so rebound here; merged remote branches deleted; MasterBrain-private archived.",
       "resolution": "Product side done 2026-10-25: bind PASS 0 BLOCK, boundary 3/3, recorded Factory a74bb9fb; deployment gate 0 failed, 50/52 with G8 4/4 after the queue scope fix and G9.3 5/5 paths after PRODUCT.md gained its On-Demand Loading Rules; isolation check PASS (744 .py, 0 findings); dead-vocab 0 unannotated on 24 live files. Still examined nothing, reported UNKNOWN: G9.1/G9.2 (MasterBrain has no Product-only commands, so there is no handler to reference) and G6.6 (0 SQLite DBs; this Product is PostgreSQL). Factory-session steps F4 (compat_status), F5 (review the 5 candidates), F6 (register active) remain the Factory's, as does how the thin gate grades a Product with zero commands."
+    },
+    {
+      "id": "MB-007",
+      "status": "open",
+      "created": "2026-12-09",
+      "source": "Owner architecture question 2026-11-06 and strategy check 2026-11-17; expert-review panel",
+      "title": "Owner decision: do file actions stay in FOS-Master permanently",
+      "scope": "architectural",
+      "complexity": "moderate",
+      "why": "Written plan (ARCHITECTURE.md:315, EXECUTION_PLAN Checkpoint 7) still migrates move/archive/delete into MasterBrain last and leaves FOS-Master retirement open. Panel recommended keeping file actions in FOS-Master for good and MasterBrain read-only; owner has not ruled. FOS-Master HEAD is 4 commits past the reviewed donor delta eb774fc. Options: 1 permanent split (ADR + update ARCHITECTURE, EXECUTION_PLAN, FOS_MIGRATION), 2 keep the written plan, 3 leave open. Related owner ruling 2026-11-13: no Obsidian."
+    },
+    {
+      "id": "MB-008",
+      "status": "open",
+      "created": "2026-12-10",
+      "source": "Owner brief 2026-12-09; fresh-reviewer finding 2026-12-10",
+      "title": "Owner decision: where mail and file knowledge are combined",
+      "scope": "architectural",
+      "complexity": "moderate",
+      "why": "Depends on MB-007. Options recorded in docs/concepts/15_MAIL_AND_FILES_PLAN.md section 4: A MasterBrain keeps a synced copy of the file system's knowledge and combines it with mail in its own database (recommended); B MasterBrain queries the file system live per question and keeps no copy; C the file system does the combining and MasterBrain only feeds it mail. Also unruled there: whether the minimum product includes an assistant over MCP (section 7), and which deal is the first real test."
     }
   ],
   "_note": "The single queue of deferred committed work for development sessions (Rule 29). Product backlog that lives in GitHub issues or docs/ is not copied here; an item lands here when a session defers work it committed to."
