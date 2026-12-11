@@ -74,3 +74,43 @@ operating lessons. Candidates worth sharing beyond this Product are staged in
   environment is wrong, not the code.
 - **What changed:** use `uv sync --all-extras` for a working checkout, and check
   `uv run which pytest` points into `.venv` before believing a red suite.
+
+## L-MB-008 — An ADR's title is not its scope (2026-11-06)
+
+- **What happened:** an architecture recommendation described ADRs 251–262 as MasterBrain
+  rebuilding FOS-Master's file management and said to stop them. The review that followed read
+  ADR-251, which authorizes no file effect or cutover: the twelve are read-only change tracking.
+- **What we learned:** twelve titles containing "FileOS v2" read like a rebuild; the status line
+  of one of them said otherwise. A recommendation built on a list of titles is built on nothing.
+- **What changed:** the recommendation was withdrawn the same day. Before characterizing a run
+  of ADRs, read the status line of at least the first and the last.
+
+## L-MB-009 — An index row is not the content it indexes (2026-12-10)
+
+- **What happened:** four research documents were mined into a one-row-per-idea register and
+  reported as fully captured ("90 of 90 requirements mapped"). A fresh reviewer found that the
+  longest source's tables (about 70 document classes, a 14-row task-to-model matrix, 22 triggers)
+  had each become one sentence, and that the file-system contract, the matching rules and the
+  roadmap existed only in a git-ignored presentation file. Nothing was committed.
+- **What we learned:** "every item has a row" measures the index, not the content. A mapping
+  count can be 100% while the substance is gone. A generated presentation file is not a record.
+- **What changed:** the source's sections were reproduced in full in a tracked file and the
+  register now says it is an index. Before claiming research is preserved, grep the register for
+  distinctive terms from the source's tables, and check `git status` for where each fact lives.
+
+## L-MB-010 — A design document is not evidence that the code does it (2026-12-10)
+
+- **What happened:** the prior-art study marked another project's sync reliability "built" from
+  its design document; the code path was never traced. The reviewer caught it against the
+  study's own notes.
+- **What we learned:** the same rule this repository applies to itself (documented is not
+  implemented) applies to other people's repositories.
+- **What changed:** verdict downgraded. A prior-art "built" needs a code path, not a design file.
+
+## L-MB-011 — `ubuntu-latest` plus exact patch pins breaks without any commit (2026-12-10)
+
+- **What happened:** a docs-only pull request failed five checks. The runner label had moved to
+  a newer image that publishes no builds of the exact Python patch versions the strict-runtime
+  workflow tests. `main` had last run in October and looked green.
+- **What we learned:** a floating runner label and exact interpreter pins cannot both hold.
+- **What changed:** `strict-runtime.yml` pins `ubuntu-24.04`. The other workflows still float.

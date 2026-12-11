@@ -45,3 +45,8 @@ _SYSTEM/_PRIVATE/
 !.claude/hooks/cw_scope_guard.py
 !.claude/hooks/cc_mark_wrap.sh
 !.claude/hooks/cc_session_banner.sh
+
+# Views the Factory session spine regenerates at every wrap; never authored here
+_SYSTEM/_MEMORY/TOOL_INVENTORY.json
+_SYSTEM/_MEMORY/_DOC_IMPACT_INDEX.json
+_SYSTEM/_MEMORY/_IDEA_INDEX.json
