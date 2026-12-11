@@ -28,6 +28,17 @@ Numbers organize the reading path; they are not priority or delivery order.
 | [Owner control center](12_HTML_CONTROL_CENTER.md) | An owner interface should make evidence, processing state and review choices understandable. |
 | [Automation model](13_AUTOMATION_MODEL.md) | Reliable automation needs explicit state, idempotency, retries, cancellation and audit. |
 | [Product principles](14_PRODUCT_PRINCIPLES.md) | Preserve evidence, show uncertainty, remain source- and provider-neutral, and make consequential changes reviewable. |
+| [Mail and files plan](15_MAIL_AND_FILES_PLAN.md) | Proposal: the file system stays separate and is read through its API; how mail is matched against files; what is still unruled. |
+
+## Idea register and research records
+
+Added 2026-12-10. These are indexes and evidence, not specifications.
+
+| Document | What it holds |
+|---|---|
+| [Feature ideas register](FEATURE_IDEAS.md) | Every feature idea gathered so far, one row each, with a proposed phase, today's state and its source. |
+| [Source 4 full text](SOURCE_04_FULL_TEXT.md) | The longest research source reproduced in full, so its tables are not lost to summarising. |
+| [Prior-art code study](PRIOR_ART_CODE_STUDY.md) | How comparable open-source repositories implement these ideas, with file paths, and what was not found. |
 
 ## Provenance and limits
 

@@ -24,6 +24,7 @@ selection/approval/history/cancellation and cited pages; live acceptance is pend
 ## Reading paths
 
 - **Ideas and lessons:** [concepts and institutional knowledge](concepts/README.md); explanatory rationale with links to canonical contracts and decisions.
+- **Feature ideas and research:** [feature ideas register](concepts/FEATURE_IDEAS.md), [mail and files plan](concepts/15_MAIL_AND_FILES_PLAN.md), [prior-art code study](concepts/PRIOR_ART_CODE_STUDY.md); proposals and evidence, not accepted scope.
 
 - **MasterBrain foundation:** [product contract](../PRODUCT.md), [feature inventory](MASTERBRAIN_FEATURE_INVENTORY.md), [architecture](ARCHITECTURE.md), [data model](DATA_MODEL.md), [Brain API](BRAIN_API.md), [FOS migration](FOS_MIGRATION.md), and [roadmap](ROADMAP.md).
 - **Next live-alpha decision:** [Fastmail pilot, FOS intelligence preservation and private database/API shape](LIVE_ALPHA_AND_FOS_PRESERVATION.md).
