@@ -10,6 +10,7 @@ from pathlib import Path
 from typing import Any
 
 import pytest
+from donor_checkout import donor_root
 
 from masterbrain.report_recipe_parity import (
     CoverageDocument,
@@ -25,7 +26,7 @@ from masterbrain.report_recipe_parity import (
 
 DONOR_SHA256 = "e52ee7672121a609171a827eab086080dcea159ef987e21f0793e32528521cc9"
 DONOR_PATH = (
-    Path(__file__).resolve().parents[2] / "FOS-Master/_SYSTEM/tools/reporting.py"
+    donor_root() / "_SYSTEM/tools/reporting.py"
 )
 
 

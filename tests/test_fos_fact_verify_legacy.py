@@ -12,6 +12,7 @@ from pathlib import Path
 from typing import Any
 
 import pytest
+from donor_checkout import donor_root
 
 from masterbrain.datacore.fos_fact_verify_legacy import (
     classify_tier,
@@ -20,7 +21,7 @@ from masterbrain.datacore.fos_fact_verify_legacy import (
 )
 
 DONOR_SHA256 = "c2f4c38c8a6bd783e726cebde1f555586d5675639aab2beb45c50128898feb8b"
-DONOR_PATH = Path(__file__).resolve().parents[2] / "FOS-Master/_SYSTEM/tools/fact_verify.py"
+DONOR_PATH = donor_root() / "_SYSTEM/tools/fact_verify.py"
 
 
 def _donor() -> dict[str, Any]:

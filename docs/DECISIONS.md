@@ -1,5 +1,10 @@
 # Architecture Decisions
 
+[ADR-267](adr/267_read_only_mcp_stdio_adapter.md) adds a read-only Model Context
+Protocol adapter over standard input and output. Each tool is one call on the
+existing read client, so it adds no privilege; no write tool is registered. Local
+synthetic use only; no named assistant is certified.
+
 [ADR-266](adr/266_reachable_tier_reviews_and_single_dossier_approval.md)
 pages source-tier reviews with a cursor and all-page tier counts, approves an
 imported dossier claim once, and binds fact-proposal approvals to the exact

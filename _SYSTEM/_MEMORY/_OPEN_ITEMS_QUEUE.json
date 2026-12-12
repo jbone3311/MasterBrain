@@ -50,7 +50,7 @@
       "title": "Make donor-parity tests find the pinned donor checkout",
       "scope": "touch",
       "complexity": "trivial",
-      "why": "Tests look for a sibling named FOS-Master; on the owner's machine the clone has a different folder name, so ~31 parity tests always skip (a scan that examined nothing)."
+      "why": "Tests look for a sibling named FOS-Master; on the owner's machine the clone has a different folder name, so ~31 parity tests always skip (a scan that examined nothing). UPDATE 2026-12-11: the six parity test files now locate the donor through tests/donor_checkout.py, which honours MASTERBRAIN_DONOR_REPO and fails loudly if it is set to something that is not a directory (documented in LOCAL_DEVELOPMENT.md). NOT YET VERIFIED against the donor: a bound Product session may not read another Product, so the parity tests still skipped in the session that made the change. Remaining: run `MASTERBRAIN_DONOR_REPO=<donor path> uv run pytest tests/test_*parity*.py tests/test_fileos_*shadow*.py tests/test_fos_fact_verify_legacy.py` outside a bound session and record how many ran."
     },
     {
       "id": "MB-006",

@@ -13,6 +13,7 @@ from pathlib import Path
 from types import SimpleNamespace
 
 import pytest
+from donor_checkout import donor_root
 
 from masterbrain.datacore import confined_files
 from masterbrain.datacore import fileos_donor_candidate as candidate
@@ -528,7 +529,7 @@ def test_existing_snapshot_policy_is_unchanged(tmp_path: Path) -> None:
 
 
 def test_live_pinned_donor_policy_parity() -> None:
-    repo = Path(__file__).resolve().parents[2] / "FOS-Master"
+    repo = donor_root()
     if not repo.is_dir():
         pytest.skip("pinned donor checkout is not present on this runner")
     module = _comparator_module()
@@ -542,7 +543,7 @@ def test_live_pinned_donor_policy_parity() -> None:
 
 def test_live_pinned_donor_policy_parity_at_v1_capacity() -> None:
     """The maximum allowed transition corpus must still match the pinned donor."""
-    repo = Path(__file__).resolve().parents[2] / "FOS-Master"
+    repo = donor_root()
     if not repo.is_dir():
         pytest.skip("pinned donor checkout is not present on this runner")
     result = _comparator_module().run_shadow(repo, 9994)
@@ -577,7 +578,7 @@ def _comparator_module():
 
 
 def test_live_pinned_donor_size_boundary_and_deferred_state(tmp_path: Path) -> None:
-    repo = Path(__file__).resolve().parents[2] / "FOS-Master"
+    repo = donor_root()
     if not repo.is_dir():
         pytest.skip("pinned donor checkout is not present on this runner")
     module = _comparator_module()

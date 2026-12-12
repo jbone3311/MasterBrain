@@ -10,6 +10,7 @@ import sqlite3
 from pathlib import Path
 
 import pytest
+from donor_checkout import donor_root
 
 from masterbrain.datacore import fileos as shared_fileos
 from masterbrain.datacore import fileos_donor_shadow as donor_profile
@@ -126,7 +127,7 @@ def test_live_pinned_donor_full_inventory_shadow() -> None:
 def _pinned_scanner_root() -> Path:
     if os.environ.get("MASTERBRAIN_TEST_PINNED_SNAPSHOT") == "1":
         return shadow.PINNED_SNAPSHOT_ROOT
-    repo = Path(__file__).resolve().parents[2] / "FOS-Master"
+    repo = donor_root()
     return repo if repo.is_dir() else shadow.PINNED_SNAPSHOT_ROOT
 
 
@@ -143,7 +144,7 @@ def test_pinned_snapshot_exact_source_and_local_equivalence() -> None:
     for name, digest in expected.items():
         copied = (copied_tools / name).read_bytes()
         assert hashlib.sha256(copied).hexdigest() == digest
-        local_repo = Path(__file__).resolve().parents[2] / "FOS-Master"
+        local_repo = donor_root()
         if local_repo.is_dir():
             assert copied == (local_repo / "_SYSTEM" / "tools" / name).read_bytes()
 
@@ -160,7 +161,7 @@ def test_pinned_snapshot_refuses_source_hash_drift(monkeypatch: pytest.MonkeyPat
 
 
 def test_pinned_snapshot_scanner_matches_local_donor(tmp_path: Path) -> None:
-    local_repo = Path(__file__).resolve().parents[2] / "FOS-Master"
+    local_repo = donor_root()
     if not local_repo.is_dir():
         pytest.skip("local donor checkout is not present for source-to-snapshot comparison")
     root = tmp_path / "fictional_source_comparison"

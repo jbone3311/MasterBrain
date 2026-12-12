@@ -1,5 +1,14 @@
 # Changelog
 
+- Add a read-only MCP stdio adapter (`python -m masterbrain.mcp_server`) over the
+  Brain API: ten read tools, each one call on the existing read client, with
+  results marked untrusted and fixed-code errors. Nine tools are compared with
+  a direct read on the real application with fictional data, and source-grant
+  denial is tested; the dossier tool's success path is not yet tested.
+  No write tool, remote transport or named-assistant certification (ADR-267).
+  The fictional trial launcher now starts its temporary PostgreSQL when the
+  environment has no locale. Donor parity tests honour `MASTERBRAIN_DONOR_REPO`.
+
 - Make source-tier reviews reachable past the first page with a cursor and
   all-page tier counts; approve an imported dossier fact or artifact claim
   once; bind fact-proposal approvals to the exact published fact and the

@@ -137,6 +137,11 @@ uv run python scripts/repo_file_gate.py
 uv run python scripts/check_docs.py
 ```
 
+The read-only donor parity tests look for the pinned donor checkout in a sibling
+folder named `FOS-Master`. If your clone has another name or location, set
+`MASTERBRAIN_DONOR_REPO` to its absolute path; otherwise those tests skip, and a
+skipped parity test has compared nothing.
+
 For PostgreSQL tests create a **disposable** database named `email_brain_test*`
 and set `EMAIL_BRAIN_TEST_ADMIN_DSN`. Tests create synthetic rows/random runtime
 roles; they do not erase databases. Never use production. CI refuses silent skips.
