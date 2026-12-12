@@ -587,6 +587,8 @@ prototype remains available but is not hosted multi-tenant containment. See
 ## Client guidance
 
 There is no deployed MCP server or certified Claude, Grok or ChatGPT adapter yet.
+A local read-only MCP stdio adapter over these same routes exists for fictional
+trials only ([ADR-267](adr/267_read_only_mcp_stdio_adapter.md)).
 The [provider-neutral read client](EXTERNAL_CLIENT.md) is an executable
 read-only reference over the same REST routes used by `/brain`; it passes a
 fictional cross-source conformance test. Use it only with a separately

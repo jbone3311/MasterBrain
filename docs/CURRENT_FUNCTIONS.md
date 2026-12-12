@@ -202,9 +202,12 @@ bounded layer; automatic archive fan-out is not implemented. See the
   cross-kind timeline views
   are designs, not routes in the current API. The default extractive
   `/v1/brain/answers` route selects local source quotes only.
-- No MCP server or certified Claude, Grok or ChatGPT connection exists. Assistants
-  can use the documented REST contract only after separate identity, adapter and
-  client conformance work.
+- A local read-only MCP stdio adapter exists ([ADR-267](adr/267_read_only_mcp_stdio_adapter.md),
+  `python -m masterbrain.mcp_server`): ten read tools over the same Brain API.
+  Nine are compared with a direct read on fictional data; the dossier tool's
+  success path is not yet tested. No certified Claude, Grok or ChatGPT
+  connection exists, and there is no remote MCP transport. Connecting a real
+  assistant still needs separate identity, hosting and client conformance work.
 - Gmail/Graph read libraries and injected IMAP are offline contracts, not enrolled
   durable live sources. Fastmail has a bounded read worker but no approved live
   enrollment or hosted supervision.

@@ -93,3 +93,20 @@ boundary; it does not certify a named assistant, hosted token issuance/revocatio
 private hosting, a configured/approved model selector or live sources. The
 extractive answer method is not freeform synthesis: it returns only server-verified
 quotes and evidence links. The reference client has no source-effect methods.
+
+## MCP adapter
+
+[ADR-267](adr/267_read_only_mcp_stdio_adapter.md) wraps this client as a Model
+Context Protocol server over standard input and output, for assistants that speak
+MCP. It registers ten read tools and nothing else. Start it with the Brain origin
+and token in the environment; neither can be passed as a tool argument:
+
+```bash
+MASTERBRAIN_BRAIN_URL=https://brain.example MASTERBRAIN_BRAIN_TOKEN=... python -m masterbrain.mcp_server
+```
+
+Every result is marked `untrusted_content` and every failure is a fixed code; a
+malformed request line is answered with an error and does not end the session.
+Nine of the ten tools are compared with a direct read on the real application
+using fictional data. It is not certified with a named assistant, no real MCP
+client has been connected, and it has no remote transport.

@@ -8,6 +8,7 @@ from pathlib import Path
 from types import ModuleType
 
 import pytest
+from donor_checkout import donor_root
 
 from masterbrain.datacore import fileos_junk_filter as shared
 
@@ -67,7 +68,7 @@ def test_parity_harness_reports_a_changed_classifier() -> None:
 
 
 def test_live_pinned_donor_classifier_parity() -> None:
-    donor_repo = Path(__file__).resolve().parents[2] / "FOS-Master"
+    donor_repo = donor_root()
     if not donor_repo.is_dir():
         pytest.skip("pinned FOS-Master checkout not available")
     assert parity.compare(parity.load_donor(donor_repo), parity.corpus()) == []

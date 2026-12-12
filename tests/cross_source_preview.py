@@ -412,6 +412,12 @@ def local_database() -> Iterator[str]:
     password = secrets.token_urlsafe(32)
     port = free_loopback_port()
     pg_env = {key: value for key, value in os.environ.items() if not key.startswith("PG")}
+    if sys.platform == "darwin" and not (pg_env.get("LC_ALL") or pg_env.get("LANG")):
+        # With no locale in the environment, macOS resolves one through a
+        # threaded system call and PostgreSQL refuses to start ("postmaster
+        # became multithreaded during startup"). A launcher opened outside a
+        # terminal profile has no LANG, so name one instead of inheriting none.
+        pg_env["LC_ALL"] = "en_US.UTF-8"
     try:
         password_file.write_text(password + "\n", encoding="utf-8")
         password_file.chmod(0o600)

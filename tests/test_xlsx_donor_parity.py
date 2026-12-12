@@ -13,6 +13,7 @@ from io import BytesIO
 from pathlib import Path
 
 import pytest
+from donor_checkout import donor_root
 from openpyxl import Workbook
 
 from masterbrain.datacore.document_contract import SHEET_TYPE, DocumentUnavailable, source_for
@@ -22,7 +23,7 @@ from masterbrain.datacore.xlsx_tables import project_xlsx_tables
 DONOR_COMMIT = "218d5caec2f20b9047fd3eb8e027dc671acf0c15"
 DONOR_SHA256 = "746932e5ce033a9b8f8bd7155a88dfbb6d1c57a9916aea2230e6afbe1a3ab269"
 DONOR_PATH = (
-    Path(__file__).resolve().parents[2] / "FOS-Master" / "_SYSTEM" / "tools" / "doc_extract.py"
+    donor_root() / "_SYSTEM" / "tools" / "doc_extract.py"
 )
 OLE2_MAGIC = b"\xd0\xcf\x11\xe0\xa1\xb1\x1a\xe1"
 

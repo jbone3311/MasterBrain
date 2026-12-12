@@ -23,8 +23,10 @@ mail forever, share it with others, or disclose it to remote models.
 | Q15 | First FileOS read-only shadow root and acceptable donor-policy differences | Keep FOS-Master operating unchanged; use synthetic roots only | Live shadow and eventual v2 current-read decision |
 | Q16 | Remote client access: approved identity/client, where the database lives, device uptime and API exposure | No remote client or public database; central private PostgreSQL/API is a target, not provisioned | Grokbot or other named-assistant pilot |
 
-Repository is private/proprietary by default. No OSS license has been granted to
-this Product. Dependency license review remains part of release acceptance.
+The repository is **public on GitHub** (verified 2026-12-10) and remains
+proprietary: no OSS license has been granted to this Product. Nothing private (real
+names, mail, files, credentials) may be committed; private material stays in the
+git-ignored `data/` folder. Dependency license review remains part of release acceptance.
 
 Future owner choices should become dated ADRs and close the matching backlog item.
 Factory-specific requests are staged locally in `_FACTORY_CANDIDATES.jsonl` and

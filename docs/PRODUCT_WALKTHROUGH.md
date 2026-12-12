@@ -95,7 +95,7 @@ attachment, quoted thread or model response does not. See
 
 | Location | Intended responsibility | Current reality |
 |---|---|---|
-| Private GitHub / development checkout | Code, docs, migrations and fictional tests | Existing private repository; canonical local placement remains an owner decision |
+| GitHub repository / development checkout | Code, docs, migrations and fictional tests | Existing repository, public on GitHub since the 2026 history scrub and proprietary; canonical local placement remains an owner decision |
 | One approved cloud billing home | Independent API and workers, managed PostgreSQL, private object storage, keys and operations | Azure planning preference if shared with RealEstateOS; nothing provisioned |
 | Optional private local device | Evaluated local inference or future scoped offline cache | Local adapter groundwork; no deployed edge service or replica |
 | Existing email accounts | Authoritative mailbox state | Protocol tests only; live enrollment and acceptance pending |
