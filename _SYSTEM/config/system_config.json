@@ -16,5 +16,5 @@
   },
   "_note_features": "Neither the spoke-state queue DB nor the lineage DB exists here; the open-items queue is the JSON file in _SYSTEM/_MEMORY/.",
   "factory_contract_version": 2,
-  "last_verified_factory_commit": "c444fc9ee4c2bde01b4785311f2bdfe6107ca5c6"
+  "last_verified_factory_commit": "12d07b604fcd706d41bfb8d0ace5be135fa1ae4d"
 }

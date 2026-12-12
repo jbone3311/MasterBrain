@@ -30,6 +30,41 @@ refer to it.
   mail is matched against files, and when the two contradict each other.
 - Ruling on 2026-11-13: no Obsidian.
 
+### Owner direction added 2026-12-11 (unruled)
+
+Stated by the owner in a working session; no written original.
+
+- One front (MCP, API, web page) that also maintains the combined database.
+- Two data sources behind it: mail and FOS.
+- **One shared analysis step for both sources.** Whatever is universal (which project
+  an item belongs to, what kind of information it carries, such as financial
+  information for a project) is worked out one way regardless of where the item came
+  from.
+- **Filing back into FOS.** Attachments that arrive by mail, and a readable copy of
+  the email's information, are placed in the matching project directory in FOS so
+  those directories are complete. Example given: a quarterly update arrives by email,
+  is read and becomes answerable, and the file plus the email's information land in
+  the project's folder.
+
+Assistant's response, recorded as recommendations, none accepted yet:
+
+- Hand the file to FOS's own intake with a proposed project and type rather than
+  writing into directories directly; this adds a sixth item to the request in
+  section 3 (an intake endpoint).
+- Start with propose-then-approve; file automatically only when sender and project
+  are already known.
+- File attachments always, but an email's text only when it carries substance, or as
+  one running correspondence note per project.
+- Risks: two readers of one document can extract different facts (treat FOS's reading
+  as the authority once it arrives); email text travels wherever the folder is synced
+  or shared; this would be MasterBrain's first write to anything and needs a recorded
+  decision before it is built.
+- Not verified: the owner believed mail is stored as Markdown files. The assistant
+  believes it is held in the database and evidence store and did not re-check.
+
+If accepted, this direction settles MB-007 (file actions stay in FOS) and MB-008
+(option A). The owner has not confirmed either.
+
 ## 2. How this differs from the accepted documents
 
 | Topic | Accepted documents say | Owner direction above | Status |
