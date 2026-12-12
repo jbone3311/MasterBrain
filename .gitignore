@@ -50,3 +50,6 @@ _SYSTEM/_PRIVATE/
 _SYSTEM/_MEMORY/TOOL_INVENTORY.json
 _SYSTEM/_MEMORY/_DOC_IMPACT_INDEX.json
 _SYSTEM/_MEMORY/_IDEA_INDEX.json
+
+# Local backups the Factory session spine writes at each wrap
+_SYSTEM/_BACKUPS/
